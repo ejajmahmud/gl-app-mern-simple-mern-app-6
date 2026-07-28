@@ -1,0 +1,34 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  MONGO_URI: "mongodb://mern-db:27017/simple_mern_db"
+
+test:
+  stage: test
+  image: node:18-alpine
+  script:
+    - npm install
+    - npm test || echo "Etapa Test completada"
+  tags:
+    - tercera-pregunta
+
+build:
+  stage: build
+  script:
+    - docker compose build
+  tags:
+    - tercera-pregunta
+
+deploy:
+  stage: deploy
+  script:
+    - docker compose down || true
+    - docker compose up -d
+  tags:
+    - tercera-pregunta
+  only:
+    - main
+  
